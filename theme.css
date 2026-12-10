@@ -1,0 +1,12 @@
+:root {
+  --color-primary: #b68cff;
+  --color-primary-contrast: #0a1017;
+  --color-bg: #080e14;
+  --color-surface: #101922;
+  --color-text: #edf1f6;
+  --color-muted: #82909d;
+  --color-accent: #54f5ca;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --radius: 16px;
+}

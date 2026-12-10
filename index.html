@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#091219" />
+  <title>No Brakes Drift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/theme.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body class="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] font-[var(--font-body)] antialiased">
+  <div class="site-shell min-h-screen">
+    <header class="topbar flex items-center justify-between px-5 md:px-10">
+      <a class="brand flex items-center gap-3" href="/" aria-label="No Brakes Drift home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">NO <span>BRAKES</span> DRIFT</span>
+      </a>
+      <div class="header-tag"><span class="live-dot"></span> ARCADE MODE <span class="tag-divider">/</span> SOLO RUN</div>
+      <button class="sound-button" id="soundButton" type="button" aria-label="Toggle sound" title="Toggle sound">
+        <svg class="sound-on" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+          <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <span id="soundLabel">SOUND ON</span>
+      </button>
+    </header>
+
+    <main class="main-layout px-4 md:px-8">
+      <section class="intro-row flex flex-col md:flex-row md:items-end md:justify-between">
+        <div class="intro-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> ENDLESS RUNNER <span class="eyebrow-index">01 — 03</span></div>
+          <h1>Own the <span>night.</span></h1>
+          <p>One road. No brakes. How long can you stay in the neon?</p>
+        </div>
+        <div class="best-score"><span class="best-icon">✦</span>
+          <div><span class="best-label">PERSONAL BEST</span><strong id="bestScore">000000</strong></div>
+        </div>
+      </section>
+
+      <section class="game-layout" aria-label="No Brakes Drift game">
+        <div class="game-frame" id="gameFrame">
+          <div class="game-topline"><span><i class="live-dot"></i> LIVE RUN</span><span class="game-location">SECTOR 07 <b>·</b> NIGHT CITY</span></div>
+          <div id="gameCanvas" class="game-canvas" aria-label="Three-dimensional neon road game"></div>
+          <div class="hud hud-score"><span>DISTANCE</span><strong id="score">000000</strong><small>METERS</small></div>
+          <div class="hud hud-speed"><span>VELOCITY</span><strong><b id="speedValue">00</b><small> KM/H</small></strong>
+            <div class="speed-track"><i id="speedBar"></i></div>
+          </div>
+          <div class="lane-indicator" aria-label="Lane position"><i></i><i></i><i></i></div>
+          <div class="game-vignette"></div>
+          <div class="overlay" id="startOverlay">
+            <div class="overlay-kicker"><span></span> YOUR RUN STARTS HERE</div>
+            <h2>Ready to<br /><em>drift?</em></h2>
+            <p>Dodge the traffic. Collect the energy.<br />Make every second count.</p>
+            <button class="play-button" id="playButton" type="button"><span>START YOUR RUN</span><b>↗</b></button>
+            <div class="overlay-controls"><span>←</span><span>→</span> USE ARROW KEYS TO STEER</div>
+          </div>
+          <div class="overlay hidden" id="pauseOverlay">
+            <div class="overlay-kicker"><span></span> TAKE A BREATHER</div>
+            <h2>Paused<span class="period">.</span></h2>
+            <p>Your run is waiting right where you left it.</p>
+            <button class="play-button" id="resumeButton" type="button"><span>KEEP GOING</span><b>↗</b></button>
+            <div class="overlay-controls">PRESS <span>P</span> TO RESUME</div>
+          </div>
+          <div class="overlay hidden" id="gameOverOverlay">
+            <div class="overlay-kicker"><span></span> RUN COMPLETE</div>
+            <h2>That was<br /><em>a close one.</em></h2>
+            <div class="result-score"><span>YOUR DISTANCE</span><strong id="finalScore">000000</strong><small>METERS</small></div>
+            <button class="play-button" id="retryButton" type="button"><span>RUN IT BACK</span><b>↻</b></button>
+            <div class="overlay-controls" id="newBestMessage">PRESS <span>ENTER</span> TO TRY AGAIN</div>
+          </div>
+          <button class="pause-button hidden" id="pauseButton" type="button" aria-label="Pause game" title="Pause game"><span></span><span></span></button>
+          <div class="mobile-controls" aria-label="Driving and weapon controls"><button type="button" id="leftButton" aria-label="Steer left">←</button><button type="button" id="fireButton" aria-label="Drop a ball">FIRE</button><button type="button" id="rightButton" aria-label="Steer right">→</button></div>
+          <div class="game-bottomline"><span>BEST RUN <b id="bottomBest">000000</b></span><span class="bottom-center"><i></i> THREE DIMENSIONS <i></i></span><span>CONTROL <b>← →</b></span></div>
+        </div>
+        <aside class="side-panel">
+          <div class="panel-heading"><span>RUN STATS</span><span class="panel-dots">•••</span></div>
+          <div class="stat-card">
+            <div class="stat-icon purple">↗</div>
+            <div><span>TOP SPEED</span><strong id="topSpeed">0 <small>km/h</small></strong></div>
+            <div class="stat-rule"></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon mint">◈</div>
+            <div><span>ENERGY PICKUPS</span><strong id="pickupCount">00</strong></div>
+            <div class="stat-rule mint-rule"></div>
+          </div>
+          <div class="stat-card weapon-stat" aria-live="polite">
+            <div class="stat-icon purple">●</div>
+            <div><span>WEAPON</span><strong id="timerValue">READY</strong><small id="weaponStatus">SPACE TO FIRE</small></div>
+            <div class="stat-rule"></div>
+          </div>
+          <div class="side-divider"></div>
+          <div class="tip-heading"><span class="tip-spark">✳</span> QUICK TIP</div>
+          <p class="tip-copy">Stay nimble. Traffic gets faster the farther you go.</p>
+          <div class="keyboard-hint"><div class="hint-row"><span class="keycap">←</span><span class="keycap">→</span><span>STEER</span></div><div class="hint-row"><span class="keycap space-key">SPACE</span><span>DROP BALL</span></div></div>
+          <div class="panel-footer"><span class="footer-glow"></span> BUILT FOR THE LATE SHIFT</div>
+        </aside>
+      </section>
+      <footer class="page-footer"><span>NO DESTINATION. JUST THE DRIVE.</span><span>NO BRAKES DRIFT <i>©</i> 2025</span></footer>
+    </main>
+  </div>
+  <script src="/game.js"></script>
+</body>
+
+</html>
